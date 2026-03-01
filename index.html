@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Você é Minha Princesa 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ff9ec4, #ff4f81);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.section {
+    padding: 80px 20px;
+}
+
+h1 {
+    font-size: 3em;
+}
+
+.gallery img {
+    width: 260px;
+    border-radius: 20px;
+    margin: 15px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.6);
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4f81;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Música -->
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="section">
+    <h1>Para a Mulher Mais Incrível do Universo 💖</h1>
+    <p>Você é meu sorriso favorito, meu pensamento constante e a melhor parte da minha vida.</p>
+    <button onclick="tocarMusica()">Clique aqui 💕</button>
+</div>
+
+<div class="section">
+    <h2>Estamos juntos há:</h2>
+    <h1 id="contador"></h1>
+</div>
+
+<div class="section gallery">
+    <h2>Minha Princesinha 💗</h2>
+    <img src="ela.jpg">
+
+    <h2>Eu i ela 💞</h2>
+    <img src="nos.jpg">
+</div>
+
+<div class="section">
+    <h2>Minha Carta Para Você 💌</h2>
+    <p>
+    Minha Princesa
+
+Se eu tivesse que escolher uma única coisa certa na minha vida, eu escolheria você… todas as vezes.
+
+Você não é só a pessoa que eu amo.
+Você é o meu lugar seguro.
+É a paz no meio do caos.
+É o sorriso que muda meu dia inteiro.
+
+Eu amo o jeito que você fala, o jeito que você ri, até o jeito que você fica brava.
+Amo cada detalhe que faz você ser exatamente quem é.
+
+Em um mundo com bilhões de pessoas, meu coração viu que era voce.
+E não foi por acaso.
+Foi porque você é única.
+Única no seu jeito.
+Única no seu brilho.
+Única na forma que faz meu coração bater diferente.
+
+Se o universo inteiro desaparecesse e restasse só você, ainda assim eu teria tudo.
+
+E enquanto eu respirar, vou continuar escolhendo você.
+Todos os dias.
+Sem dúvida.
+Sem medo.
+Sem fim.
+
+Com todo o meu amor,
+Sou eternamente apaixonado por ti WELLEN. 💞
+    </p>
+</div>
+
+<script>
+
+// DATA QUE VOCÊS COMEÇARAM
+var dataInicio = new Date(2026, 0, 13);
+
+function atualizarContador() {
+    var agora = new Date();
+    var diff = agora - dataInicio;
+
+    var dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    var horas = Math.floor(diff / (1000 * 60 * 60)) % 24;
+    var minutos = Math.floor(diff / (1000 * 60)) % 60;
+
+    document.getElementById("contador").innerHTML =
+        dias + " dias, " + horas + " horas e " + minutos + " minutos 💞";
+}
+
+setInterval(atualizarContador, 1000);
+
+function tocarMusica() {
+    document.getElementById("musica").play();
+}
+
+// Corações
+function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.classList.add("heart");
+    coracao.innerHTML = "💖";
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 5000);
+}
+
+setInterval(criarCoracao, 300);
+
+</script>
+
+</body>
+</html>
